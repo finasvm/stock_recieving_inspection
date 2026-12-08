@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+
+    <!-- Main Inventory Menu -->
+    <menuitem
+        id="menu_stock_inspection_root"
+        name="Stock Inspection"
+        parent="stock.menu_stock_root"
+        sequence="80"
+    />
+
+    <!-- Inspection Orders Menu -->
+    <menuitem
+        id="menu_stock_inspection_orders"
+        name="Inspection Orders"
+        parent="menu_stock_inspection_root"
+        action="action_stock_inspection"
+        sequence="10"
+    />
+
+</odoo>

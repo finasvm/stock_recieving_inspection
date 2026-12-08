@@ -1,0 +1,121 @@
+<odoo>
+
+    <!-- List View -->
+    <record id="view_stock_inspection_list" model="ir.ui.view">
+        <field name="name">stock.inspection.list</field>
+        <field name="model">stock.inspection</field>
+        <field name="arch" type="xml">
+            <list string="Stock Inspections">
+                <field name="name"/>
+                <field name="picking_id"/>
+                <field name="inspection_date"/>
+                <field name="inspector_ids" widget="many2many_tags"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Form View -->
+    <record id="view_stock_inspection_form" model="ir.ui.view">
+        <field name="name">stock.inspection.form</field>
+        <field name="model">stock.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Stock Inspection">
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="picking_id"
+                                   domain="[('picking_type_code', '=', 'incoming')]"/>
+                            <field name="inspection_date"/>
+                        </group>
+
+                        <group>
+                            <field name="inspector_ids"
+                                   widget="many2many_tags"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"
+                                   placeholder="Enter inspection notes..."/>
+                        </page>
+                        <page string="Inspection Lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="received_qty"/>
+                                    <field name="accepted_qty"/>
+                                    <field name="damaged_qty"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Search View -->
+    <record id="view_stock_inspection_search" model="ir.ui.view">
+        <field name="name">stock.inspection.search</field>
+        <field name="model">stock.inspection</field>
+        <field name="arch" type="xml">
+            <search string="Search Inspections">
+
+                <field name="name"/>
+                <field name="picking_id"/>
+                <field name="inspector_ids"/>
+
+                <filter name="draft"
+                        string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+
+                <filter name="in_progress"
+                        string="In Progress"
+                        domain="[('state', '=', 'in_progress')]"/>
+
+                <filter name="approved"
+                        string="Approved"
+                        domain="[('state', '=', 'approved')]"/>
+
+                <filter name="rejected"
+                        string="Rejected"
+                        domain="[('state', '=', 'rejected')]"/>
+
+                <group expand="0" string="Group By">
+                    <filter name="group_state"
+                            string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+
+    <!-- Window Action -->
+    <record id="action_stock_inspection" model="ir.actions.act_window">
+        <field name="name">Stock Inspections</field>
+        <field name="res_model">stock.inspection</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id"
+               ref="view_stock_inspection_search"/>
+    </record>
+
+
+</odoo>
