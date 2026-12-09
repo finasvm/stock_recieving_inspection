@@ -22,6 +22,29 @@
         <field name="model">stock.inspection</field>
         <field name="arch" type="xml">
             <form string="Stock Inspection">
+                <header>
+                    <button name="action_start_inspection"
+                            string="Start Inspection"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_approve"
+                            string="Approve"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'in_progress'"/>
+
+                    <button name="action_reject"
+                            string="Reject"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'in_progress'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,in_progress,approved,rejected"/>
+                </header>
 
                 <sheet>
 
@@ -41,7 +64,6 @@
                         <group>
                             <field name="inspector_ids"
                                    widget="many2many_tags"/>
-                            <field name="state"/>
                         </group>
                     </group>
 
@@ -54,9 +76,10 @@
                             <field name="line_ids">
                                 <list editable="bottom">
                                     <field name="product_id"/>
-                                    <field name="received_qty"/>
+                                    <field name="received_qty" />
                                     <field name="accepted_qty"/>
                                     <field name="damaged_qty"/>
+                                    <field name="pending_qty" readonly="1"/>
                                     <field name="remarks"/>
                                 </list>
                             </field>

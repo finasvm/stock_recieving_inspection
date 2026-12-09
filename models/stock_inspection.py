@@ -1,4 +1,5 @@
 from odoo import fields, models,api
+from odoo.exceptions import UserError
 
 
 class StockInspection(models.Model):
@@ -45,3 +46,32 @@ class StockInspection(models.Model):
                         }))
 
                 inspection.line_ids = lines
+
+    def action_start_inspection(self):
+        for inspection in self:
+            if not inspection.line_ids:
+                raise UserError(
+                    "Please add inspection lines before starting."
+                )
+
+            inspection.state = 'in_progress'
+
+    def action_approve(self):
+        for inspection in self:
+            if not inspection.line_ids:
+                raise UserError(
+                    "You cannot approve an inspection without inspection lines."
+                )
+
+            for line in inspection.line_ids:
+                if line.pending_qty > 0:
+                    raise UserError(
+                        "Please complete all product inspections "
+                        "before approving."
+                    )
+
+            inspection.state = 'approved'
+
+    def action_reject(self):
+        for inspection in self:
+            inspection.state = 'rejected'
